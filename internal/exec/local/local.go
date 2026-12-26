@@ -121,16 +121,24 @@ func (e Executor) run(ctx context.Context, inv port.Invocation, env []string, co
 	if inv.Hold != nil {
 		cmd.ExtraFiles = []*os.File{inv.Hold}
 	}
-	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+	guardPgid, stopGuard := startGuard(ctx)
+	defer stopGuard()
+	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true, Pgid: guardPgid}
 	dieWithGate(cmd.SysProcAttr)
-	cmd.Cancel = func() error { return syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL) }
+	group := func() int {
+		if guardPgid != 0 {
+			return guardPgid
+		}
+		return cmd.Process.Pid
+	}
+	cmd.Cancel = func() error { return syscall.Kill(-group(), syscall.SIGKILL) }
 	cmd.WaitDelay = killGrace
 	if inv.Gentle {
 		ended := make(chan struct{})
 		defer close(ended)
 		cmd.Cancel = func() error {
-			go killWhen(inv.Kill, ended, cmd.Process.Pid)
-			return syscall.Kill(-cmd.Process.Pid, syscall.SIGINT)
+			go killWhen(inv.Kill, ended, group())
+			return syscall.Kill(-group(), syscall.SIGINT)
 		}
 		cmd.WaitDelay = closeGrace
 	}
@@ -138,7 +146,7 @@ func (e Executor) run(ctx context.Context, inv port.Invocation, env []string, co
 	if cmd.ProcessState == nil {
 		return rusage{}, schema.NoExit, fmt.Errorf("start %s: %w", shell, err)
 	}
-	if kerr := syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL); kerr != nil && !errors.Is(kerr, syscall.ESRCH) {
+	if kerr := syscall.Kill(-group(), syscall.SIGKILL); killFailed(kerr, guardPgid != 0) {
 		fmt.Fprintf(log, "vtc: kill the process group of %q: %v\n", command, kerr)
 	}
 	var u rusage
@@ -153,6 +161,10 @@ func (e Executor) run(ctx context.Context, inv port.Invocation, env []string, co
 		return u, cmd.ProcessState.ExitCode(), err
 	}
 	return u, cmd.ProcessState.ExitCode(), nil
+}
+
+func killFailed(err error, guarded bool) bool {
+	return err != nil && !errors.Is(err, syscall.ESRCH) && (!guarded || !errors.Is(err, syscall.EPERM))
 }
 
 func killWhen(asked, ended <-chan struct{}, group int) {

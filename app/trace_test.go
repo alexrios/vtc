@@ -13,6 +13,8 @@ import (
 	"github.com/versatile-sh/vtc/internal/trace"
 )
 
+const guardSpawn = "sh -c trap"
+
 func TestTraceRecordsEveryPhaseAndEveryStepSpawn(t *testing.T) {
 	dir := setup(t)
 	commitAll(t, dir, "out/\n.vtc/\n")
@@ -42,7 +44,7 @@ func TestTraceRecordsEveryPhaseAndEveryStepSpawn(t *testing.T) {
 		}
 	}
 	for _, rec := range recs {
-		if rec["kind"] != "spawn" {
+		if rec["kind"] != "spawn" || rec["cmd"] == guardSpawn {
 			continue
 		}
 		if id, ok := stepSpans[rec["parent"].(float64)]; ok {

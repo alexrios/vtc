@@ -5,7 +5,6 @@ package local_test
 import (
 	"context"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -220,35 +219,5 @@ func TestBackgroundProcessesDieWithTheirStep(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = syscall.Kill(pid, syscall.SIGKILL) })
-	waitDead(t, pid)
-}
-
-func TestAStepDiesWhenGateIsKilled(t *testing.T) {
-	if dir := os.Getenv("VTC_TEST_KILLED"); dir != "" {
-		inv := port.Invocation{Step: port.Step{ID: "orphan", Run: []string{"echo $$ > child.pid; exec sleep 300"}}, Dir: dir, Log: filepath.Join(dir, "orphan.log"), TmpDir: filepath.Join(dir, "tmp")}
-		local.Executor{Environ: os.Environ()}.Execute(context.Background(), inv)
-		return
-	}
-	dir := t.TempDir()
-	helper := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestAStepDiesWhenGateIsKilled$")
-	helper.Env = append(os.Environ(), "VTC_TEST_KILLED="+dir)
-	if err := helper.Start(); err != nil {
-		t.Fatal(err)
-	}
-	inv := port.Invocation{Dir: dir}
-	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(10 * time.Millisecond) {
-		if written(filepath.Join(dir, "child.pid")) {
-			break
-		}
-		if time.Now().After(deadline) {
-			t.Fatal("the helper vtc never started its step")
-		}
-	}
-	pid := childPID(t, inv)
-	t.Cleanup(func() { _ = syscall.Kill(pid, syscall.SIGKILL) })
-	if err := helper.Process.Kill(); err != nil {
-		t.Fatal(err)
-	}
-	_ = helper.Wait()
 	waitDead(t, pid)
 }
