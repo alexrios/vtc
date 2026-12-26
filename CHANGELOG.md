@@ -74,6 +74,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Fixed
 
+- The tree hash is refused, with the reason, in two checkouts that hold other files than git records: a symlink that git wrote as a plain file (`core.symlinks=false`), and two paths that differ only by case and are one file on disk (`core.ignorecase=true`). `vtc run` still runs there, with an empty `tree` in its report; `vtc plan --shards` refuses both checkouts. On Windows the target of a symlink is hashed with the slashes git records, not with backslashes.
 - Cypress 13 and 14: `vtc spec test` runs a project with `"type": "module"` and TypeScript. The shard never ended, because Cypress looked for TypeScript in the folder of a file of vtc. `tsconfig.json` is found from there too, which Cypress reads that way before version 15 (#693).
 - Cypress: under `vtc spec test`, `configFile` names the configuration file of the project, as without vtc, in `setupNodeEvents`, in the handlers of the project and in a test. A test got the name of a file of vtc, so `cy.readFile(Cypress.config('configFile'))` failed (#692).
 - Cypress, on macOS and Windows: `excludeSpecPattern` is compared with a path as `specPattern` writes it. With `Cypress/e2e/**` for the folder `cypress`, Cypress still runs what `cypress/e2e/wip/**` should leave out, and a shard missed that no `files` glob selects it (#685).

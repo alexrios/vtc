@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 )
 
@@ -169,6 +170,11 @@ func (s *settings) parse(text string) error {
 				s.excludesFile = v
 			case "bare":
 				s.bare = strings.ToLower(v)
+			case "symlinks", "ignorecase":
+				on := !slices.Contains([]string{"", "false", "no", "off", "0"}, strings.ToLower(v))
+				if on != (key == "symlinks") {
+					return fallback("core.%s is %q", key, v)
+				}
 			case "autocrlf":
 				if lv := strings.ToLower(v); lv != "false" && lv != "input" && lv != "no" && lv != "off" && lv != "0" {
 					return fallback("core.autocrlf is %q", v)

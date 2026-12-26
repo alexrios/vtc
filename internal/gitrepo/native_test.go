@@ -86,7 +86,7 @@ func agree(t *testing.T, dir string, wantNative bool) {
 			t.Fatal(err)
 		}
 		gl := got.native.list
-		top, prefix, f, err := layout(t.Context(), dir)
+		top, prefix, f, _, err := layout(t.Context(), dir)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -294,6 +294,14 @@ func TestTheInProcessReadFallsBackOnWhatItDoesNotRead(t *testing.T) {
 		"sparse checkout": {func(t *testing.T, dir string) {
 			t.Helper()
 			run(t, dir, "config", "core.sparseCheckout", "true")
+		}},
+		"plain symlinks": {func(t *testing.T, dir string) {
+			t.Helper()
+			run(t, dir, "config", "core.symlinks", "no")
+		}},
+		"folded case": {func(t *testing.T, dir string) {
+			t.Helper()
+			run(t, dir, "config", "core.ignorecase", "true")
 		}},
 		"filter attribute": {func(t *testing.T, dir string) {
 			t.Helper()
