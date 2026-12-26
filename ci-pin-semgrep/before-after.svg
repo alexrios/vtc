@@ -1,0 +1,118 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 301" width="700" height="301">
+  <defs>
+    <style class="style-fonts">
+      @font-face { font-family: "Liberation Sans"; src: url(data:font/woff2;base64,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) format("woff2"); unicode-range: U+20, U+2C, U+2E-2F, U+41-43, U+49, U+4C, U+54, U+57, U+61-70, U+72-79; }
+      @font-face { font-family: Cascadia; src: url(data:font/woff2;base64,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) format("woff2"); unicode-range: U+20, U+2C, U+2E, U+30-31, U+38, U+3D, U+61, U+63, U+65, U+67-69, U+6C-70, U+72-74, U+76, U+78, U+7E, U+D7, U+2713; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="700" height="301" fill="#fefefe"/>
+  <g>
+    <text x="20" y="37.49" font-family="&quot;Liberation Sans&quot;, Helvetica, Arial, sans-serif" font-size="18" fill="#1f2328" text-anchor="start" style="white-space: pre;">Which semgrep the CI job installs</text>
+  </g>
+  <g>
+    <text x="20" y="58.63" font-family="&quot;Liberation Sans&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" style="white-space: pre;">The rule packs p/default, p/secrets and p/golang still come from the registry on both sides.</text>
+  </g>
+  <g>
+    <text x="20" y="91.55" font-family="&quot;Liberation Sans&quot;, Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328" text-anchor="start" style="white-space: pre;">Before</text>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 104 L340 104 L340 154 L20 154 L20 104" fill="none" stroke="#5c5c5c" stroke-width="1"/>
+  </g>
+  <g>
+    <text x="32" y="124.1" font-family="&quot;Liberation Sans&quot;, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" style="white-space: pre;">Install semgrep</text>
+  </g>
+  <g>
+    <text x="32" y="143.13" font-family="&quot;Cascadia&quot;, monospace" font-size="13" fill="#1f2328" text-anchor="start" style="white-space: pre;">pipx install semgrep</text>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 180 L340 180 L340 230 L20 230 L20 180 Z" fill="#fde8e4" stroke="none"/>
+    <path d="M20 180 L340 180 L340 230 L20 230 L20 180" fill="none" stroke="#b3260b" stroke-width="2" stroke-dasharray="1.5 8"/>
+  </g>
+  <g>
+    <text x="32" y="200.1" font-family="&quot;Cascadia&quot;, monospace" font-size="14" fill="#1f2328" text-anchor="start" style="white-space: pre;">×</text>
+  </g>
+  <g>
+    <text x="50" y="200.1" font-family="&quot;Liberation Sans&quot;, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" style="white-space: pre;">A new release can change the result</text>
+  </g>
+  <g>
+    <text x="50" y="219.13" font-family="&quot;Cascadia&quot;, monospace" font-size="13" fill="#1f2328" text-anchor="start" style="white-space: pre;">same commit, other version</text>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 156 L48 178" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+    <path d="M48 178 L43.35 168.03 L52.65 168.03 L48 178 Z" fill="#1f2328" stroke="none"/>
+    <path d="M48 178 L43.35 168.03 L52.65 168.03 L48 178" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <g>
+    <text x="360" y="91.55" font-family="&quot;Liberation Sans&quot;, Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328" text-anchor="start" style="white-space: pre;">After</text>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M360 104 L680 104 L680 154 L360 154 L360 104 Z" fill="#fff3d6" stroke="none"/>
+    <path d="M360 104 L680 104 L680 154 L360 154 L360 104" fill="none" stroke="#a88400" stroke-width="2" stroke-dasharray="8 10"/>
+  </g>
+  <g>
+    <text x="372" y="124.1" font-family="&quot;Cascadia&quot;, monospace" font-size="14" fill="#1f2328" text-anchor="start" style="white-space: pre;">~</text>
+  </g>
+  <g>
+    <text x="390" y="124.1" font-family="&quot;Liberation Sans&quot;, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" style="white-space: pre;">Install one fixed version</text>
+  </g>
+  <g>
+    <text x="390" y="143.13" font-family="&quot;Cascadia&quot;, monospace" font-size="13" fill="#1f2328" text-anchor="start" style="white-space: pre;">pipx install semgrep==1.188.0</text>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M360 180 L680 180 L680 230 L360 230 L360 180 Z" fill="#e0f5ef" stroke="none"/>
+    <path d="M360 180 L680 180 L680 230 L360 230 L360 180" fill="none" stroke="#007a5e" stroke-width="2"/>
+  </g>
+  <g>
+    <text x="372" y="200.1" font-family="&quot;Cascadia&quot;, monospace" font-size="14" fill="#1f2328" text-anchor="start" style="white-space: pre;">✓</text>
+  </g>
+  <g>
+    <text x="390" y="200.1" font-family="&quot;Liberation Sans&quot;, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" style="white-space: pre;">The version changes only by a commit</text>
+  </g>
+  <g>
+    <text x="390" y="219.13" font-family="&quot;Cascadia&quot;, monospace" font-size="13" fill="#1f2328" text-anchor="start" style="white-space: pre;">same commit, same version</text>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M388 156 L388 178" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+    <path d="M388 178 L383.35 168.03 L392.65 168.03 L388 178 Z" fill="#1f2328" stroke="none"/>
+    <path d="M388 178 L383.35 168.03 L392.65 168.03 L388 178" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <g>
+    <text x="20" y="272.63" font-family="&quot;Liberation Sans&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" style="white-space: pre;">Legend</text>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84 255 L110 255 L110 281 L84 281 L84 255" fill="none" stroke="#5c5c5c" stroke-width="1"/>
+  </g>
+  <g>
+    <text x="117" y="272.63" font-family="&quot;Liberation Sans&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="start" style="white-space: pre;">unchanged</text>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M196 255 L222 255 L222 281 L196 281 L196 255 Z" fill="#fff3d6" stroke="none"/>
+    <path d="M196 255 L222 255 L222 281 L196 281 L196 255" fill="none" stroke="#a88400" stroke-width="2" stroke-dasharray="8 10"/>
+  </g>
+  <g>
+    <text x="205" y="272.6" font-family="&quot;Cascadia&quot;, monospace" font-size="14" fill="#1f2328" text-anchor="start" style="white-space: pre;">~</text>
+  </g>
+  <g>
+    <text x="229" y="272.63" font-family="&quot;Liberation Sans&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="start" style="white-space: pre;">changed</text>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M300 255 L326 255 L326 281 L300 281 L300 255 Z" fill="#fde8e4" stroke="none"/>
+    <path d="M300 255 L326 255 L326 281 L300 281 L300 255" fill="none" stroke="#b3260b" stroke-width="2" stroke-dasharray="1.5 8"/>
+  </g>
+  <g>
+    <text x="309" y="272.6" font-family="&quot;Cascadia&quot;, monospace" font-size="14" fill="#1f2328" text-anchor="start" style="white-space: pre;">×</text>
+  </g>
+  <g>
+    <text x="333" y="272.63" font-family="&quot;Liberation Sans&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="start" style="white-space: pre;">risk</text>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M395 255 L421 255 L421 281 L395 281 L395 255 Z" fill="#e0f5ef" stroke="none"/>
+    <path d="M395 255 L421 255 L421 281 L395 281 L395 255" fill="none" stroke="#007a5e" stroke-width="2"/>
+  </g>
+  <g>
+    <text x="404" y="272.6" font-family="&quot;Cascadia&quot;, monospace" font-size="14" fill="#1f2328" text-anchor="start" style="white-space: pre;">✓</text>
+  </g>
+  <g>
+    <text x="428" y="272.63" font-family="&quot;Liberation Sans&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="start" style="white-space: pre;">correct result</text>
+  </g>
+</svg>
