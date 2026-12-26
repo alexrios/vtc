@@ -12,7 +12,6 @@ import (
 	"os"
 	"os/exec"
 	"slices"
-	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -33,8 +32,8 @@ type Executor struct {
 	Faster  Faster
 }
 
-// Execute runs the commands of inv.Step in order and stops at the first failure; on timeout or cancellation it
-// kills that command's process tree with taskkill /T /F.
+// Execute runs the commands of inv.Step in order and stops at the first failure; each command runs in its own
+// job object, killed as the command ends, on timeout or cancellation and when vtc dies.
 func (e Executor) Execute(ctx context.Context, inv port.Invocation) port.Outcome {
 	out := port.Outcome{Status: schema.StatusPassed, ExitCode: 0}
 	log, err := os.OpenFile(inv.Log, os.O_CREATE|os.O_WRONLY, 0o644)
@@ -97,22 +96,34 @@ type rusage struct {
 
 func (e Executor) run(ctx context.Context, inv port.Invocation, env []string, command string, log *os.File) (rusage, int, error) {
 	cmd, shell := e.command(ctx, command)
+	j, err := newJob()
+	if err != nil {
+		return rusage{}, schema.NoExit, fmt.Errorf("start %s: %w", shell, err)
+	}
+	defer j.close()
 	cmd.Dir, cmd.Env, cmd.Stdout, cmd.Stderr = inv.Dir, env, log, log
 	cmd.WaitDelay = killGrace
-	cmd.Cancel = func() error {
-		if cmd.Process == nil {
-			return nil
-		}
-		return killTree(ctx, cmd.Process.Pid)
-	}
+	cmd.Cancel = j.terminate
 	m := trace.Begin(ctx)
 	if err := cmd.Start(); err != nil {
 		m.Done(cmd, err)
 		return rusage{}, schema.NoExit, fmt.Errorf("start %s: %w", shell, err)
 	}
+	if err := j.adopt(cmd.Process.Pid); err != nil {
+		_ = cmd.Process.Kill()
+		_ = cmd.Wait()
+		m.Done(cmd, err)
+		return rusage{}, schema.NoExit, fmt.Errorf("start %s: %w", shell, err)
+	}
+	if ctx.Err() != nil {
+		_ = j.terminate()
+	}
 	handle, openErr := syscall.OpenProcess(syscall.PROCESS_QUERY_INFORMATION, false, uint32(cmd.Process.Pid))
-	err := cmd.Wait()
+	err = cmd.Wait()
 	m.Done(cmd, err)
+	if kerr := j.terminate(); kerr != nil {
+		fmt.Fprintf(log, "vtc: kill the process tree of %q: %v\n", command, kerr)
+	}
 	usage := cpuUsage(handle, openErr, cmd.ProcessState)
 	code := schema.NoExit
 	if cmd.ProcessState != nil {
@@ -130,7 +141,7 @@ func (e Executor) command(ctx context.Context, line string) (*exec.Cmd, string) 
 	cmd := exec.CommandContext(ctx, name, args...)
 	cmd.SysProcAttr = &syscall.SysProcAttr{
 		CmdLine:       cmdline,
-		CreationFlags: syscall.CREATE_NEW_PROCESS_GROUP,
+		CreationFlags: syscall.CREATE_NEW_PROCESS_GROUP | createSuspended,
 	}
 	return cmd, name
 }
@@ -147,35 +158,6 @@ func (e Executor) shell(line string) (string, []string, string) {
 		name = found
 	}
 	return name, []string{"/c", line}, syscall.EscapeArg(name) + " /c " + line
-}
-
-func killTree(ctx context.Context, pid int) error {
-	if pid <= 0 {
-		return nil
-	}
-	return taskkill(ctx, pid)
-}
-
-func taskkill(ctx context.Context, pid int) error {
-	cmd := exec.Command("taskkill", "/T", "/F", "/PID", strconv.Itoa(pid))
-	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
-	out, err := trace.CombinedOutput(ctx, cmd)
-	if err == nil || taskkillGone(err, out) {
-		return nil
-	}
-	msg := strings.TrimSpace(string(out))
-	if msg == "" {
-		return err
-	}
-	return fmt.Errorf("%s: %w", msg, err)
-}
-
-func taskkillGone(err error, out []byte) bool {
-	var exit *exec.ExitError
-	if errors.As(err, &exit) && exit.ExitCode() == 128 {
-		return true
-	}
-	return strings.Contains(strings.ToLower(string(out)), "not found")
 }
 
 func cpuUsage(handle syscall.Handle, openErr error, state *os.ProcessState) rusage {
