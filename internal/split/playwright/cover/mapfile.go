@@ -53,7 +53,11 @@ func Write(path string, m Map) error {
 		_ = os.Remove(tmp.Name())
 		return err
 	}
-	return os.Rename(tmp.Name(), path)
+	if err := os.Rename(tmp.Name(), path); err != nil {
+		_ = os.Remove(tmp.Name())
+		return err
+	}
+	return nil
 }
 
 // Read loads the map at path; ok is false when there is none or it is not a map of this version.

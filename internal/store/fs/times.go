@@ -138,7 +138,14 @@ func (t Times) Merge(step, splitter string, fresh map[string]time.Duration, layo
 	}
 	_, werr := tmp.Write(buf.Bytes())
 	cerr := tmp.Close()
-	if err := errors.Join(werr, cerr, os.Chmod(tmp.Name(), 0o644), os.Rename(tmp.Name(), path)); err != nil {
+	err = errors.Join(werr, cerr)
+	if err == nil {
+		err = os.Chmod(tmp.Name(), 0o644)
+	}
+	if err == nil {
+		err = os.Rename(tmp.Name(), path)
+	}
+	if err != nil {
 		_ = os.Remove(tmp.Name())
 		return "", fmt.Errorf("write times: %w", err)
 	}

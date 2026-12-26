@@ -46,7 +46,14 @@ func (p Passes) Save(rec schema.Pass) error {
 	}
 	_, werr := tmp.Write(data)
 	cerr := tmp.Close()
-	if err := errors.Join(werr, cerr, os.Chmod(tmp.Name(), 0o600), os.Rename(tmp.Name(), path)); err != nil {
+	err = errors.Join(werr, cerr)
+	if err == nil {
+		err = os.Chmod(tmp.Name(), 0o600)
+	}
+	if err == nil {
+		err = os.Rename(tmp.Name(), path)
+	}
+	if err != nil {
 		_ = os.Remove(tmp.Name())
 		return fmt.Errorf("write the last pass of %s: %w", rec.Step, err)
 	}
