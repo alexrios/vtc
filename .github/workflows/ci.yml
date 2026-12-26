@@ -127,7 +127,7 @@ jobs:
       - run: tools/no-network.sh
       - run: tools/licence-check.sh
       - run: mise run bench:test
-      - run: pipx install semgrep
+      - run: pipx install semgrep==1.188.0
       - run: mise run semgrep
       - uses: versatile-sh/mitoshi/action@e8136046c3ef62236de1595d06c4c3f3cf40c0d8
         if: always()
